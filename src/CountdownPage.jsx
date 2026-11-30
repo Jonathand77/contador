@@ -1,49 +1,42 @@
-import React, { useEffect, useState } from "react";
-import "./countdown.css";
+import { useState } from "react";
+import Starfield from "./components/Starfield";
+import Lanterns from "./components/Lanterns";
+import River from "./components/River";
+import CountdownScreen from "./components/CountdownScreen";
+import FinalScreen from "./components/FinalScreen";
+import { TARGET_DATE } from "./config";
+import { useCountdown } from "./hooks/useCountdown";
+import "./CountdownPage.css";
 
-const CountdownPage = () => {
-  const targetDate = new Date("2025-12-01T12:00:00").getTime(); // 🎯 Cambia la fecha aquí
-  const [timeLeft, setTimeLeft] = useState(targetDate - Date.now());
-  const [finished, setFinished] = useState(false);
+/**
+ * Fecha objetivo. Para probar el final sin esperar, abre la página con
+ * `?demo=10` y el contador terminará en 10 segundos.
+ */
+function getTarget() {
+  const demoSeconds = Number(new URLSearchParams(window.location.search).get("demo"));
+  if (demoSeconds > 0) return Date.now() + demoSeconds * 1000;
+  return new Date(TARGET_DATE).getTime();
+}
 
-  useEffect(() => {
-    const timer = setInterval(() => {
-      const diff = targetDate - Date.now();
-      setTimeLeft(diff);
-      if (diff <= 0) {
-        setFinished(true);
-        clearInterval(timer);
-      }
-    }, 1000);
-    return () => clearInterval(timer);
-  }, [targetDate]);
+export default function CountdownPage() {
+  const [target] = useState(getTarget);
+  const time = useCountdown(target);
 
-  const formatTime = (ms) => {
-    if (ms <= 0) return "00:00:00:00";
-    const days = Math.floor(ms / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((ms / (1000 * 60 * 60)) % 24);
-    const minutes = Math.floor((ms / (1000 * 60)) % 60);
-    const seconds = Math.floor((ms / 1000) % 60);
-    return `${String(days).padStart(2, "0")}d : ${String(hours).padStart(2, "0")}h : ${String(minutes).padStart(2, "0")}m : ${String(seconds).padStart(2, "0")}s`;
-  };
+  const mood = time.isFinished
+    ? "is-finished"
+    : time.totalSeconds <= 10
+      ? "is-final-seconds"
+      : time.totalSeconds <= 60
+        ? "is-urgent"
+        : "";
 
   return (
-    <div className="retro-container">
-      {!finished ? (
-        <>
-          <h1 className="title">🏴‍☠️ Game Countdown 🏴‍☠️</h1>
-          <div className="countdown">{formatTime(timeLeft)}</div>
-        </>
-      ) : (
-        <div className="link-container">
-          <h1 className="title blink">¡ES HORA, CUMPLEAÑERA!</h1>
-          <a href="https://mapa-tesoro-one.vercel.app/" className="retro-button">
-            ENTRAR 🏴‍☠️
-          </a>
-        </div>
-      )}
-    </div>
+    <main className={`scene ${mood}`}>
+      <Starfield />
+      <Lanterns />
+      <River />
+      {time.isFinished ? <FinalScreen /> : <CountdownScreen target={target} time={time} />}
+      <div className="crt" aria-hidden="true" />
+    </main>
   );
-};
-
-export default CountdownPage;
+}

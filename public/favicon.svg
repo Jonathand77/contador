@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="75%">
+      <stop offset="0%" stop-color="#4a1a4f"/>
+      <stop offset="100%" stop-color="#0b0726"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffd36b" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ffd36b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="petal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffd3e4"/>
+      <stop offset="100%" stop-color="#ff6fa5"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <circle cx="32" cy="36" r="24" fill="url(#glow)"/>
+
+  <!-- Flor de loto -->
+  <g transform="translate(6 15) scale(0.866)" fill="url(#petal)" stroke="#f2c14e" stroke-width="1.4" stroke-linejoin="round">
+    <path d="M30 30 C18 32 8 28 2 22 C12 20 22 22 30 30Z"/>
+    <path d="M30 30 C42 32 52 28 58 22 C48 20 38 22 30 30Z"/>
+    <path d="M30 30 C20 28 12 20 10 11 C20 13 27 19 30 30Z"/>
+    <path d="M30 30 C40 28 48 20 50 11 C40 13 33 19 30 30Z"/>
+    <path d="M30 2 C37 12 37 23 30 30 C23 23 23 12 30 2Z"/>
+  </g>
+  <path d="M16 46 H48" stroke="#f2c14e" stroke-width="2.4" stroke-linecap="round"/>
+
+  <!-- Destellos -->
+  <path d="M51 12 l1.2 3 3 1.2 -3 1.2 -1.2 3 -1.2 -3 -3 -1.2 3 -1.2Z" fill="#fff3c4"/>
+  <path d="M13 17 l0.8 2 2 0.8 -2 0.8 -0.8 2 -0.8 -2 -2 -0.8 2 -0.8Z" fill="#fff3c4" opacity="0.8"/>
+</svg>

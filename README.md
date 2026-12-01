@@ -52,7 +52,7 @@ contador/
 │   ├── LICENSE
 │   ├── README.md
 │   ├── public/                     # Archivos estáticos servidos tal cual
-│   │   ├── favicon.ico
+│   │   ├── favicon.svg                 # Ícono de la pestaña (flor de loto)
 │   │   ├── logo192.png
 │   │   ├── logo512.png
 │   │   ├── manifest.json
